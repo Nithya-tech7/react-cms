@@ -2,10 +2,13 @@ import { Button } from '@/components/ui/button'
 
 function App() {
   return (
-    <div className="flex min-h-svh flex-col items-center justify-center gap-4">
-      <h1 className="text-3xl font-bold">shadcn/ui works!</h1>
-      <Button>Enquire now</Button>
-      <Button variant="outline">View details</Button>
+    <div className="container flex min-h-svh flex-col items-start justify-center gap-4">
+      <p className="text-sm font-medium uppercase tracking-widest text-brand">New collection</p>
+      <h1 className="text-5xl font-semibold">See the world clearly</h1>
+      <div className="flex gap-3">
+        <Button>Shop frames</Button>
+        <Button className="bg-brand text-brand-foreground hover:bg-brand/90">Enquire now</Button>
+      </div>
     </div>
   )
 }

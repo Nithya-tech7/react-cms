@@ -2,6 +2,7 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/geist";
+@import "@fontsource-variable/jost";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -55,8 +56,9 @@
     --card-foreground: oklch(0.145 0 0);
     --popover: oklch(1 0 0);
     --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
+    --primary: oklch(0.27 0.03 255);
     --primary-foreground: oklch(0.985 0 0);
+    --ring: oklch(0.27 0.03 255);
     --secondary: oklch(0.97 0 0);
     --secondary-foreground: oklch(0.205 0 0);
     --muted: oklch(0.97 0 0);
@@ -66,7 +68,6 @@
     --destructive: oklch(0.577 0.245 27.325);
     --border: oklch(0.922 0 0);
     --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
     --chart-1: oklch(0.87 0 0);
     --chart-2: oklch(0.556 0 0);
     --chart-3: oklch(0.439 0 0);
@@ -127,4 +128,23 @@
   html {
     @apply font-sans;
     }
+}
+
+/* ---- Eyewear theme additions ---- */
+@theme {
+  --color-brand: oklch(0.72 0.15 55);
+  --color-brand-foreground: oklch(0.2 0.02 255);
+  --font-heading: "Jost Variable", sans-serif;
+}
+
+@utility container {
+  margin-inline: auto;
+  padding-inline: 1rem;
+  max-width: 1200px;
+}
+
+@layer base {
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+  }
 }
