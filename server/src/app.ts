@@ -4,6 +4,7 @@ import express from 'express'
 import helmet from 'helmet'
 import morgan from 'morgan'
 import { env } from './config/env.js'
+import { prisma } from './config/prisma.js'
 import { errorHandler, notFound } from './middleware/errorHandler.js'
 
 export const app = express()
@@ -14,8 +15,9 @@ app.use(express.json({ limit: '1mb' }))
 app.use(cookieParser())
 app.use(morgan('dev'))
 
-app.get('/api/health', (_req, res) => {
-  res.json({ status: 'ok', time: new Date().toISOString() })
+app.get('/api/health', async (_req, res) => {
+  await prisma.$queryRaw`SELECT 1`
+  res.json({ status: 'ok', database: 'connected', time: new Date().toISOString() })
 })
 
 app.use(notFound)
