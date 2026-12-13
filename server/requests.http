@@ -1,0 +1,49 @@
+@api = http://localhost:4000/api
+
+### 1. Health check
+GET {{api}}/health
+
+### 2. Who am I? (expect 401 before logging in)
+GET {{api}}/auth/me
+
+### 3. Login with a wrong password (expect 401)
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{ "email": "admin@optica.test", "password": "wrong" }
+
+### 4. Login with bad input (expect 400 with field errors)
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{ "email": "not-an-email", "password": "" }
+
+### 5. Login as admin (sets the cookie)
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{ "email": "admin@optica.test", "password": "Admin@123" }
+
+### 6. Who am I? (expect the admin user now)
+GET {{api}}/auth/me
+
+### 7. Admin creates an editor (expect 201; run it twice to see 409)
+POST {{api}}/auth/register
+Content-Type: application/json
+
+{ "name": "Ed Editor", "email": "editor@optica.test", "password": "Editor@123", "role": "EDITOR" }
+
+### 8. Logout (clears the cookie)
+POST {{api}}/auth/logout
+
+### 9. Login as the editor
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{ "email": "editor@optica.test", "password": "Editor@123" }
+
+### 10. Editor tries to create a user (expect 403)
+POST {{api}}/auth/register
+Content-Type: application/json
+
+{ "name": "Someone", "email": "someone@optica.test", "password": "12345678" }

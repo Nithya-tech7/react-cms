@@ -13,4 +13,6 @@ export const env = {
   PORT: Number(process.env.PORT ?? 4000),
   CLIENT_URL: required('CLIENT_URL'),
   DATABASE_URL: required('DATABASE_URL'),
+  JWT_SECRET: required('JWT_SECRET'),
+  JWT_EXPIRES_IN_DAYS: Number(process.env.JWT_EXPIRES_IN_DAYS ?? 7),
 }

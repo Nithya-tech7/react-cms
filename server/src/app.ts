@@ -6,6 +6,7 @@ import morgan from 'morgan'
 import { env } from './config/env.js'
 import { prisma } from './config/prisma.js'
 import { errorHandler, notFound } from './middleware/errorHandler.js'
+import { authRouter } from './modules/auth/auth.routes.js'
 
 export const app = express()
 
@@ -19,6 +20,8 @@ app.get('/api/health', async (_req, res) => {
   await prisma.$queryRaw`SELECT 1`
   res.json({ status: 'ok', database: 'connected', time: new Date().toISOString() })
 })
+
+app.use('/api/auth', authRouter)
 
 app.use(notFound)
 app.use(errorHandler)
