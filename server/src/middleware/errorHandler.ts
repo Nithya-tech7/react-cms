@@ -16,6 +16,19 @@ export const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
     return
   }
 
+  // Common database errors, turned into friendly messages
+  if (err?.code === 'P2002') {
+    // MySQL names unique indexes like "Product_sku_key", so the field is the middle part
+    const index: string | undefined = err.meta?.driverAdapterError?.cause?.constraint?.index
+    const field = index ? index.split('_').slice(1, -1).join('_') : 'value'
+    res.status(409).json({ error: `That ${field} is already in use` })
+    return
+  }
+  if (err?.code === 'P2003') {
+    res.status(400).json({ error: 'A linked item (such as the category or image) does not exist' })
+    return
+  }
+
   const status = err instanceof HttpError ? err.status : 500
   const message = status === 500 ? 'Something went wrong' : err.message
 

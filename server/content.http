@@ -1,0 +1,118 @@
+@api = http://localhost:4000/api
+
+### 0. Log in as admin first (cookie is remembered for the requests below)
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{ "email": "admin@optica.test", "password": "Admin@123" }
+
+############ PAGES ############
+
+### 1. Create a page (slug is made from the title)
+# @name createPage
+POST {{api}}/pages
+Content-Type: application/json
+
+{ "title": "Shipping & Returns", "content": "<p>Free shipping on all frames.</p>", "status": "PUBLISHED" }
+
+### 2. List pages (search + pagination)
+GET {{api}}/pages?search=Ship&page=1&pageSize=10
+
+### 3. Rename the page. Content and status must stay the same
+PATCH {{api}}/pages/{{createPage.response.body.id}}
+Content-Type: application/json
+
+{ "title": "Delivery & Returns" }
+
+### 4. Bad input (expect 400 with field errors)
+POST {{api}}/pages
+Content-Type: application/json
+
+{ "title": "x", "ogImageUrl": "not-a-url" }
+
+### 5. Delete the page (expect 204), then 6. get it (expect 404)
+DELETE {{api}}/pages/{{createPage.response.body.id}}
+
+###
+GET {{api}}/pages/{{createPage.response.body.id}}
+
+############ CATEGORIES + PRODUCTS ############
+
+### 7. List product categories (with product counts)
+GET {{api}}/categories
+
+### 8. Create a product
+# @name createProduct
+POST {{api}}/products
+Content-Type: application/json
+
+{
+  "name": "Cat Eye Rose",
+  "price": 1899,
+  "salePrice": 1499,
+  "sku": "OPT-CAT-02",
+  "brand": "Optica",
+  "frameShape": "Cat Eye",
+  "frameColor": "Rose",
+  "gender": "WOMEN",
+  "categoryId": 1,
+  "isFeatured": true,
+  "status": "PUBLISHED"
+}
+
+### 9. Same SKU again (expect 409 "That sku is already in use")
+POST {{api}}/products
+Content-Type: application/json
+
+{ "name": "Another frame", "price": 999, "sku": "OPT-CAT-01" }
+
+### 10. Sale price higher than price (expect 400)
+PATCH {{api}}/products/{{createProduct.response.body.id}}
+Content-Type: application/json
+
+{ "salePrice": 5000 }
+
+### 11. Filter: featured cat-eye frames
+GET {{api}}/products?featured=true&frameShape=Cat%20Eye
+
+############ POSTS + ROLES ############
+
+### 12. Admin creates an author account (409 if you run it twice, that's fine)
+POST {{api}}/auth/register
+Content-Type: application/json
+
+{ "name": "Ann Author", "email": "author@optica.test", "password": "Author@123", "role": "AUTHOR" }
+
+### 13. Log in as the author
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{ "email": "author@optica.test", "password": "Author@123" }
+
+### 14. Author tries to publish (expect 403)
+POST {{api}}/posts
+Content-Type: application/json
+
+{ "title": "5 frames for round faces", "status": "PUBLISHED" }
+
+### 15. Author saves a draft (expect 201)
+# @name authorPost
+POST {{api}}/posts
+Content-Type: application/json
+
+{ "title": "5 frames for round faces", "excerpt": "Find the right shape.", "content": "<p>Draft</p>" }
+
+### 16. Author can't open products (expect 403)
+GET {{api}}/products
+
+### 17. Log in as the editor and publish the author's draft
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{ "email": "editor@optica.test", "password": "Editor@123" }
+
+###
+PATCH {{api}}/posts/{{authorPost.response.body.id}}
+Content-Type: application/json
+
+{ "status": "PUBLISHED" }
