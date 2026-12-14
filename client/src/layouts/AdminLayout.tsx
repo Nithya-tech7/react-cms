@@ -1,20 +1,35 @@
-import { NavLink, Outlet } from 'react-router'
+import { NavLink, Outlet, useNavigate } from 'react-router'
+import { Button } from '@/components/ui/button'
+import type { Role } from '@/features/auth/types'
+import { useAuth, useLogout } from '@/features/auth/useAuth'
 
-const adminLinks = [
+const adminLinks: { to: string; label: string; roles?: Role[] }[] = [
   { to: '/admin', label: 'Dashboard' },
-  { to: '/admin/products', label: 'Products' },
-  { to: '/admin/pages', label: 'Pages' },
+  { to: '/admin/products', label: 'Products', roles: ['ADMIN', 'EDITOR'] },
+  { to: '/admin/pages', label: 'Pages', roles: ['ADMIN', 'EDITOR'] },
   { to: '/admin/posts', label: 'Posts' },
   { to: '/admin/media', label: 'Media' },
+  { to: '/admin/users', label: 'Users', roles: ['ADMIN'] },
 ]
 
 export default function AdminLayout() {
+  const { user } = useAuth()
+  const logout = useLogout()
+  const navigate = useNavigate()
+
+  // Only show links this user's role is allowed to open
+  const visibleLinks = adminLinks.filter((link) => !link.roles || (user && link.roles.includes(user.role)))
+
+  const handleLogout = () => {
+    logout.mutate(undefined, { onSuccess: () => navigate('/login', { replace: true }) })
+  }
+
   return (
     <div className="flex min-h-svh">
-      <aside className="w-60 bg-primary p-4 text-primary-foreground">
+      <aside className="flex w-60 flex-col bg-primary p-4 text-primary-foreground">
         <p className="mb-6 font-heading text-xl font-semibold">Optica Admin</p>
         <nav className="flex flex-col gap-1">
-          {adminLinks.map((link) => (
+          {visibleLinks.map((link) => (
             <NavLink
               key={link.to}
               to={link.to}
@@ -27,6 +42,14 @@ export default function AdminLayout() {
             </NavLink>
           ))}
         </nav>
+
+        <div className="mt-auto border-t border-white/20 pt-4 text-sm">
+          <p className="font-medium">{user?.name}</p>
+          <p className="mb-3 text-xs opacity-70">{user?.role}</p>
+          <Button variant="secondary" size="sm" className="w-full" onClick={handleLogout} disabled={logout.isPending}>
+            Log out
+          </Button>
+        </div>
       </aside>
       <main className="flex-1 p-8">
         <Outlet />

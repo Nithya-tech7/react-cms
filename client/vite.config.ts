@@ -10,4 +10,11 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
+  server: {
+    // Send /api requests to the Express server, so the browser sees one origin
+    // and the login cookie just works in development
+    proxy: {
+      '/api': 'http://localhost:4000',
+    },
+  },
 })
