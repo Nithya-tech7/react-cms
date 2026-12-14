@@ -1,11 +1,14 @@
 import { createBrowserRouter } from 'react-router'
 import LoginPage from '@/features/auth/LoginPage'
+import ProductFormPage from '@/features/products/ProductFormPage'
+import ProductsListPage from '@/features/products/ProductsListPage'
 import AdminLayout from '@/layouts/AdminLayout'
 import PublicLayout from '@/layouts/PublicLayout'
 import HomePage from '@/pages/HomePage'
 import NotFoundPage from '@/pages/NotFoundPage'
 import PlaceholderPage from '@/pages/PlaceholderPage'
 import ProtectedRoute from '@/routes/ProtectedRoute'
+
 
 export const router = createBrowserRouter([
   {
@@ -35,7 +38,9 @@ export const router = createBrowserRouter([
             // Authors can't open these
             element: <ProtectedRoute roles={['ADMIN', 'EDITOR']} />,
             children: [
-              { path: 'products', element: <PlaceholderPage title="Products" /> },
+              { path: 'products', element: <ProductsListPage /> },
+              { path: 'products/new', element: <ProductFormPage /> },
+              { path: 'products/:id', element: <ProductFormPage /> },
               { path: 'pages', element: <PlaceholderPage title="Pages" /> },
             ],
           },
