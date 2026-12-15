@@ -1,5 +1,7 @@
 import { createBrowserRouter } from 'react-router'
 import LoginPage from '@/features/auth/LoginPage'
+import ContentFormPage from '@/features/content/ContentFormPage'
+import ContentListPage from '@/features/content/ContentListPage'
 import ProductFormPage from '@/features/products/ProductFormPage'
 import ProductsListPage from '@/features/products/ProductsListPage'
 import AdminLayout from '@/layouts/AdminLayout'
@@ -8,7 +10,6 @@ import HomePage from '@/pages/HomePage'
 import NotFoundPage from '@/pages/NotFoundPage'
 import PlaceholderPage from '@/pages/PlaceholderPage'
 import ProtectedRoute from '@/routes/ProtectedRoute'
-
 
 export const router = createBrowserRouter([
   {
@@ -32,7 +33,9 @@ export const router = createBrowserRouter([
         element: <AdminLayout />,
         children: [
           { index: true, element: <PlaceholderPage title="Dashboard" /> },
-          { path: 'posts', element: <PlaceholderPage title="Posts" /> },
+          { path: 'posts', element: <ContentListPage kind="posts" key="posts" /> },
+          { path: 'posts/new', element: <ContentFormPage kind="posts" key="posts-new" /> },
+          { path: 'posts/:id', element: <ContentFormPage kind="posts" key="posts-edit" /> },
           { path: 'media', element: <PlaceholderPage title="Media" /> },
           {
             // Authors can't open these
@@ -41,7 +44,9 @@ export const router = createBrowserRouter([
               { path: 'products', element: <ProductsListPage /> },
               { path: 'products/new', element: <ProductFormPage /> },
               { path: 'products/:id', element: <ProductFormPage /> },
-              { path: 'pages', element: <PlaceholderPage title="Pages" /> },
+              { path: 'pages', element: <ContentListPage kind="pages" key="pages" /> },
+              { path: 'pages/new', element: <ContentFormPage kind="pages" key="pages-new" /> },
+              { path: 'pages/:id', element: <ContentFormPage kind="pages" key="pages-edit" /> },
             ],
           },
           {

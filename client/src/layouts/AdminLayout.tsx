@@ -20,9 +20,12 @@ export default function AdminLayout() {
   // Only show links this user's role is allowed to open
   const visibleLinks = adminLinks.filter((link) => !link.roles || (user && link.roles.includes(user.role)))
 
+
   const handleLogout = () => {
-    logout.mutate(undefined, { onSuccess: () => navigate('/login', { replace: true }) })
-  }
+  logout.mutate(undefined, {
+    onSuccess: () => navigate('/login', { replace: true, state: null }),
+  })
+}
 
   return (
     <div className="flex min-h-svh">

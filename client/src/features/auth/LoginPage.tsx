@@ -21,7 +21,7 @@ export default function LoginPage() {
   const navigate = useNavigate()
   const location = useLocation()
   // If ProtectedRoute sent us here, go back to that page after login
-  const redirectTo: string = location.state?.from ?? '/admin'
+  const redirectTo = '/admin'
 
   const {
     register,
