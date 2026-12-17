@@ -1,0 +1,54 @@
+import { keepPreviousData, useQuery } from '@tanstack/react-query'
+import { api } from '@/lib/api'
+import type { Paginated } from '@/lib/types'
+import type { PageLink, PostCard, PublicCategory, PublicProduct } from './types'
+
+// Public data changes rarely, so cache it for a few minutes
+const FIVE_MINUTES = 5 * 60_000
+
+export function usePageLinks() {
+  return useQuery({
+    queryKey: ['public', 'page-links'],
+    queryFn: () => api<PageLink[]>('/public/pages'),
+    staleTime: FIVE_MINUTES,
+  })
+}
+
+export function usePublicCategories() {
+  return useQuery({
+    queryKey: ['public', 'categories'],
+    queryFn: () => api<PublicCategory[]>('/public/categories'),
+    staleTime: FIVE_MINUTES,
+  })
+}
+
+export function useHomeData() {
+  return useQuery({
+    queryKey: ['public', 'home'],
+    queryFn: () =>
+      api<{ featured: PublicProduct[]; categories: PublicCategory[]; posts: PostCard[] }>('/public/home'),
+    staleTime: FIVE_MINUTES,
+  })
+}
+
+export type ShopFilters = {
+  page: number
+  search: string
+  category: string
+  frameShape: string
+  brand: string
+  gender: string
+  sort: 'newest' | 'price-asc' | 'price-desc'
+}
+
+export function usePublicProducts(filters: ShopFilters) {
+  const params = new URLSearchParams({ page: String(filters.page), sort: filters.sort })
+  for (const key of ['search', 'category', 'frameShape', 'brand', 'gender'] as const) {
+    if (filters[key]) params.set(key, filters[key])
+  }
+  return useQuery({
+    queryKey: ['public', 'products', filters],
+    queryFn: () => api<Paginated<PublicProduct>>(`/public/products?${params}`),
+    placeholderData: keepPreviousData,
+  })
+}

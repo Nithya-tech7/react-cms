@@ -12,6 +12,7 @@ import { mediaRouter } from './modules/media/media.routes.js'
 import { pagesRouter } from './modules/pages/pages.routes.js'
 import { postsRouter } from './modules/posts/posts.routes.js'
 import { productsRouter } from './modules/products/products.routes.js'
+import { publicRouter } from './modules/public/public.routes.js'
 
 export const app = express()
 
@@ -26,6 +27,7 @@ app.get('/api/health', async (_req, res) => {
   res.json({ status: 'ok', database: 'connected', time: new Date().toISOString() })
 })
 
+app.use('/api/public', publicRouter)
 app.use('/api/auth', authRouter)
 app.use('/api/pages', pagesRouter)
 app.use('/api/posts', postsRouter)
