@@ -51,9 +51,18 @@ export async function getProduct(id: number) {
   return product
 }
 
+// Turns [7, 3, 9] into image rows with sortOrder 0, 1, 2
+function imageRows(imageIds: number[]) {
+  return imageIds.map((mediaId, index) => ({ mediaId, sortOrder: index }))
+}
+
 export async function createProduct(input: ProductInput) {
-  const slug = await productSlug(input.slug || input.name)
-  return prisma.product.create({ data: { ...input, slug } })
+  const { imageIds, ...data } = input
+  const slug = await productSlug(data.slug || data.name)
+  const product = await prisma.product.create({
+    data: { ...data, slug, images: { create: imageRows(imageIds) } },
+  })
+  return getProduct(product.id)
 }
 
 export async function updateProduct(id: number, input: ProductUpdate) {
@@ -64,8 +73,18 @@ export async function updateProduct(id: number, input: ProductUpdate) {
   if (salePrice != null && salePrice >= price) {
     throw new HttpError(400, 'Sale price must be lower than the price')
   }
-  const slug = input.slug !== undefined ? await productSlug(input.slug || input.name || existing.name, id) : undefined
-  return prisma.product.update({ where: { id }, data: { ...input, ...(slug && { slug }) } })
+  const { imageIds, ...data } = input
+  const slug = data.slug !== undefined ? await productSlug(data.slug || data.name || existing.name, id) : undefined
+  await prisma.product.update({
+    where: { id },
+    data: {
+      ...data,
+      ...(slug && { slug }),
+      // When imageIds is sent, replace the whole image list (handles add, remove and reorder)
+      ...(imageIds && { images: { deleteMany: {}, create: imageRows(imageIds) } }),
+    },
+  })
+  return getProduct(id)
 }
 
 export async function deleteProduct(id: number) {

@@ -1,4 +1,5 @@
 import type { ErrorRequestHandler, RequestHandler } from 'express'
+import { MulterError } from 'multer'
 import { ZodError } from 'zod'
 import { env } from '../config/env.js'
 import { HttpError } from '../utils/HttpError.js'
@@ -13,6 +14,12 @@ export const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
       error: 'Validation failed',
       fields: err.issues.map((issue) => ({ path: issue.path.join('.'), message: issue.message })),
     })
+    return
+  }
+
+  if (err instanceof MulterError) {
+    const message = err.code === 'LIMIT_FILE_SIZE' ? 'Image must be 5 MB or smaller' : err.message
+    res.status(400).json({ error: message })
     return
   }
 

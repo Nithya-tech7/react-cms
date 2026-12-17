@@ -8,6 +8,7 @@ import { prisma } from './config/prisma.js'
 import { errorHandler, notFound } from './middleware/errorHandler.js'
 import { authRouter } from './modules/auth/auth.routes.js'
 import { categoriesRouter } from './modules/categories/categories.routes.js'
+import { mediaRouter } from './modules/media/media.routes.js'
 import { pagesRouter } from './modules/pages/pages.routes.js'
 import { postsRouter } from './modules/posts/posts.routes.js'
 import { productsRouter } from './modules/products/products.routes.js'
@@ -30,6 +31,7 @@ app.use('/api/pages', pagesRouter)
 app.use('/api/posts', postsRouter)
 app.use('/api/products', productsRouter)
 app.use('/api/categories', categoriesRouter)
+app.use('/api/media', mediaRouter)
 
 app.use(notFound)
 app.use(errorHandler)

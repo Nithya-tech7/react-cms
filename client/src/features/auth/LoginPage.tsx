@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
-import { Navigate, useLocation, useNavigate } from 'react-router'
+import { Navigate, useNavigate } from 'react-router'
 import { z } from 'zod'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
@@ -19,7 +19,7 @@ export default function LoginPage() {
   const { user } = useAuth()
   const login = useLogin()
   const navigate = useNavigate()
-  const location = useLocation()
+ 
   // If ProtectedRoute sent us here, go back to that page after login
   const redirectTo = '/admin'
 

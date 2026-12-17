@@ -2,6 +2,7 @@ import { createBrowserRouter } from 'react-router'
 import LoginPage from '@/features/auth/LoginPage'
 import ContentFormPage from '@/features/content/ContentFormPage'
 import ContentListPage from '@/features/content/ContentListPage'
+import MediaLibraryPage from '@/features/media/MediaLibraryPage'
 import ProductFormPage from '@/features/products/ProductFormPage'
 import ProductsListPage from '@/features/products/ProductsListPage'
 import AdminLayout from '@/layouts/AdminLayout'
@@ -36,7 +37,7 @@ export const router = createBrowserRouter([
           { path: 'posts', element: <ContentListPage kind="posts" key="posts" /> },
           { path: 'posts/new', element: <ContentFormPage kind="posts" key="posts-new" /> },
           { path: 'posts/:id', element: <ContentFormPage kind="posts" key="posts-edit" /> },
-          { path: 'media', element: <PlaceholderPage title="Media" /> },
+          { path: 'media', element: <MediaLibraryPage /> },
           {
             // Authors can't open these
             element: <ProtectedRoute roles={['ADMIN', 'EDITOR']} />,

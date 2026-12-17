@@ -1,3 +1,4 @@
+import type { Media } from '@/features/media/types'
 import type { SeoFields, Status } from '@/lib/types'
 
 // Pages and posts share almost everything, so one set of screens handles both
@@ -20,6 +21,7 @@ export type ContentItem = SeoFields & {
   content: string
   status: Status
   excerpt?: string | null // posts only
+  coverImage?: Media | null // posts only
   authorId: number
   updatedAt: string
 }
@@ -30,4 +32,5 @@ export type ContentPayload = SeoFields & {
   content: string
   status: Status
   excerpt?: string | null
+  coverImageId?: number | null
 }

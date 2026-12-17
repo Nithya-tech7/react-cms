@@ -10,6 +10,8 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { useAuth } from '@/features/auth/useAuth'
+import { ImageField } from '@/features/media/ImageField'
+import type { Media } from '@/features/media/types'
 import { ApiError } from '@/lib/api'
 import { useContentItem, useSaveContent } from './api'
 import type { ContentItem, ContentKind, ContentPayload } from './types'
@@ -26,6 +28,7 @@ const contentFormSchema = z.object({
   metaDescription: z.string().trim().max(320, 'Keep it under 320 characters'),
   ogImageUrl: optionalUrl,
   canonicalUrl: optionalUrl,
+  coverImage: z.custom<Media>().nullable(), // the whole image object, so we can show a preview
 })
 
 type ContentForm = z.infer<typeof contentFormSchema>
@@ -40,6 +43,7 @@ const emptyForm: ContentForm = {
   metaDescription: '',
   ogImageUrl: '',
   canonicalUrl: '',
+  coverImage: null,
 }
 
 function toForm(item: ContentItem): ContentForm {
@@ -53,6 +57,7 @@ function toForm(item: ContentItem): ContentForm {
     metaDescription: item.metaDescription ?? '',
     ogImageUrl: item.ogImageUrl ?? '',
     canonicalUrl: item.canonicalUrl ?? '',
+    coverImage: item.coverImage ?? null,
   }
 }
 
@@ -62,7 +67,8 @@ function toPayload(values: ContentForm, kind: ContentKind): ContentPayload {
     slug: values.slug,
     content: values.content,
     status: values.status,
-    ...(kind === 'posts' && { excerpt: values.excerpt || null }), // pages have no excerpt
+    // Pages have no excerpt or featured image
+    ...(kind === 'posts' && { excerpt: values.excerpt || null, coverImageId: values.coverImage?.id ?? null }),
     metaTitle: values.metaTitle || null,
     metaDescription: values.metaDescription || null,
     ogImageUrl: values.ogImageUrl || null,
@@ -70,7 +76,19 @@ function toPayload(values: ContentForm, kind: ContentKind): ContentPayload {
   }
 }
 
-function Field({ label, htmlFor, error, hint, children }: { label: string; htmlFor: string; error?: string; hint?: string; children: ReactNode }) {
+function Field({
+  label,
+  htmlFor,
+  error,
+  hint,
+  children,
+}: {
+  label: string
+  htmlFor: string
+  error?: string
+  hint?: string
+  children: ReactNode
+}) {
   return (
     <div className="flex flex-col gap-2">
       <Label htmlFor={htmlFor}>{label}</Label>
@@ -159,11 +177,21 @@ export default function ContentFormPage({ kind }: { kind: ContentKind }) {
               <Field label="Title" htmlFor="title" error={errors.title?.message}>
                 <Input id="title" {...register('title')} />
               </Field>
-              <Field label="Slug" htmlFor="slug" error={errors.slug?.message} hint="The page address. Leave empty to build it from the title.">
+              <Field
+                label="Slug"
+                htmlFor="slug"
+                error={errors.slug?.message}
+                hint="The page address. Leave empty to build it from the title."
+              >
                 <Input id="slug" {...register('slug')} />
               </Field>
               {kind === 'posts' && (
-                <Field label="Excerpt" htmlFor="excerpt" error={errors.excerpt?.message} hint="A short summary shown on the blog list.">
+                <Field
+                  label="Excerpt"
+                  htmlFor="excerpt"
+                  error={errors.excerpt?.message}
+                  hint="A short summary shown on the blog list."
+                >
                   <Textarea id="excerpt" rows={2} {...register('excerpt')} />
                 </Field>
               )}
@@ -182,7 +210,12 @@ export default function ContentFormPage({ kind }: { kind: ContentKind }) {
               <CardTitle>SEO</CardTitle>
             </CardHeader>
             <CardContent className="flex flex-col gap-4">
-              <Field label="Meta title" htmlFor="metaTitle" error={errors.metaTitle?.message} hint="Shown as the search result title. Leave empty to use the title.">
+              <Field
+                label="Meta title"
+                htmlFor="metaTitle"
+                error={errors.metaTitle?.message}
+                hint="Shown as the search result title. Leave empty to use the title."
+              >
                 <Input id="metaTitle" {...register('metaTitle')} />
               </Field>
               <Field
@@ -202,19 +235,40 @@ export default function ContentFormPage({ kind }: { kind: ContentKind }) {
           </Card>
         </div>
 
-        <Card className="h-fit">
-          <CardHeader>
-            <CardTitle>Publishing</CardTitle>
-          </CardHeader>
-          <CardContent className="flex flex-col gap-4">
-            <Field label="Status" htmlFor="status" hint={isAuthor ? 'An editor will review and publish your post.' : undefined}>
-              <select id="status" className={selectClass} disabled={isAuthor} {...register('status')}>
-                <option value="DRAFT">Draft</option>
-                <option value="PUBLISHED">Published</option>
-              </select>
-            </Field>
-          </CardContent>
-        </Card>
+        <div className="flex flex-col gap-6">
+          <Card className="h-fit">
+            <CardHeader>
+              <CardTitle>Publishing</CardTitle>
+            </CardHeader>
+            <CardContent className="flex flex-col gap-4">
+              <Field
+                label="Status"
+                htmlFor="status"
+                hint={isAuthor ? 'An editor will review and publish your post.' : undefined}
+              >
+                <select id="status" className={selectClass} disabled={isAuthor} {...register('status')}>
+                  <option value="DRAFT">Draft</option>
+                  <option value="PUBLISHED">Published</option>
+                </select>
+              </Field>
+            </CardContent>
+          </Card>
+
+          {kind === 'posts' && (
+            <Card className="h-fit">
+              <CardHeader>
+                <CardTitle>Featured image</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <Controller
+                  control={control}
+                  name="coverImage"
+                  render={({ field }) => <ImageField value={field.value} onChange={field.onChange} />}
+                />
+              </CardContent>
+            </Card>
+          )}
+        </div>
       </div>
     </form>
   )

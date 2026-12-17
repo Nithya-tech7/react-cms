@@ -23,6 +23,8 @@ const productFields = z
     isFeatured: z.boolean(),
     status: statusSchema,
     categoryId: z.number().int().positive().nullish(),
+    // Media ids in display order; the first one is the main image
+    imageIds: z.array(z.number().int().positive()).max(10, 'Up to 10 images per product'),
   })
   .extend(seoSchema.shape)
 
@@ -36,6 +38,7 @@ export const productInputSchema = productFields
     gender: productFields.shape.gender.default('UNISEX'),
     isFeatured: productFields.shape.isFeatured.default(false),
     status: productFields.shape.status.default('DRAFT'),
+    imageIds: productFields.shape.imageIds.default([]),
   })
   .refine(salePriceBelowPrice, salePriceMessage)
 

@@ -1,3 +1,4 @@
+import type { Media } from '@/features/media/types'
 import type { SeoFields, Status } from '@/lib/types'
 
 export type Gender = 'MEN' | 'WOMEN' | 'UNISEX' | 'KIDS'
@@ -25,14 +26,16 @@ export type Product = SeoFields & {
   status: Status
   categoryId: number | null
   category: { id: number; name: string; slug: string } | null
+  images: { mediaId: number; sortOrder: number; media: Media }[] // the list only includes the first one
   updatedAt: string
 }
 
 // What we send when creating or editing (OG image and canonical URL come later)
 export type ProductPayload = Omit<
   Product,
-  'id' | 'category' | 'updatedAt' | 'price' | 'salePrice' | 'ogImageUrl' | 'canonicalUrl'
+  'id' | 'category' | 'images' | 'updatedAt' | 'price' | 'salePrice' | 'ogImageUrl' | 'canonicalUrl'
 > & {
   price: number
   salePrice: number | null
+  imageIds: number[]
 }

@@ -4,6 +4,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
+import { thumbnailUrl } from '@/features/media/api'
 import { formatDate, formatPrice } from '@/lib/format'
 import type { Status } from '@/lib/types'
 import { useDeleteProduct, useProducts } from './api'
@@ -62,6 +63,7 @@ export default function ProductsListPage() {
         <Table>
           <TableHeader>
             <TableRow>
+              <TableHead className="w-16">Image</TableHead>
               <TableHead>Name</TableHead>
               <TableHead>Category</TableHead>
               <TableHead>Price</TableHead>
@@ -73,20 +75,31 @@ export default function ProductsListPage() {
           <TableBody>
             {isLoading && (
               <TableRow>
-                <TableCell colSpan={6} className="py-8 text-center text-muted-foreground">
+                <TableCell colSpan={7} className="py-8 text-center text-muted-foreground">
                   Loading…
                 </TableCell>
               </TableRow>
             )}
             {data?.items.length === 0 && (
               <TableRow>
-                <TableCell colSpan={6} className="py-8 text-center text-muted-foreground">
+                <TableCell colSpan={7} className="py-8 text-center text-muted-foreground">
                   No products found.
                 </TableCell>
               </TableRow>
             )}
             {data?.items.map((product) => (
               <TableRow key={product.id}>
+                <TableCell>
+                  {product.images[0] ? (
+                    <img
+                      src={thumbnailUrl(product.images[0].media.url, 80)}
+                      alt={product.images[0].media.altText ?? ''}
+                      className="size-10 rounded object-cover"
+                    />
+                  ) : (
+                    <div className="size-10 rounded bg-muted" />
+                  )}
+                </TableCell>
                 <TableCell className="font-medium">
                   {product.name}
                   {product.isFeatured && <span className="ml-2 text-xs text-brand">★ Featured</span>}

@@ -21,11 +21,13 @@ type RequestOptions = {
 }
 
 export async function api<T>(path: string, options: RequestOptions = {}): Promise<T> {
+  // File uploads send FormData as-is (the browser sets the multipart header); everything else is JSON
+  const isFormData = options.body instanceof FormData
   const response = await fetch(`${API_URL}${path}`, {
     method: options.method ?? 'GET',
     credentials: 'include', // send the login cookie
-    headers: options.body !== undefined ? { 'Content-Type': 'application/json' } : undefined,
-    body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
+    headers: options.body !== undefined && !isFormData ? { 'Content-Type': 'application/json' } : undefined,
+    body: isFormData ? (options.body as FormData) : options.body !== undefined ? JSON.stringify(options.body) : undefined,
   })
 
   const data = await response.json().catch(() => null)

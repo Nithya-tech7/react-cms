@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useEffect, type ReactNode } from 'react'
-import { useForm } from 'react-hook-form'
+import { Controller, useForm } from 'react-hook-form'
 import { Link, useNavigate, useParams } from 'react-router'
 import { z } from 'zod'
 import { Button } from '@/components/ui/button'
@@ -8,6 +8,8 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
+import { ImageListField } from '@/features/media/ImageField'
+import type { Media } from '@/features/media/types'
 import { ApiError } from '@/lib/api'
 import { useCategories, useProduct, useSaveProduct } from './api'
 import type { Product, ProductPayload } from './types'
@@ -32,6 +34,7 @@ const productFormSchema = z
     status: z.enum(['DRAFT', 'PUBLISHED']),
     metaTitle: z.string().trim().max(70, 'Keep it under 70 characters'),
     metaDescription: z.string().trim().max(320, 'Keep it under 320 characters'),
+    images: z.array(z.custom<Media>()).max(10, 'Up to 10 images'),
   })
   .refine((data) => data.salePrice === '' || Number(data.salePrice) < Number(data.price), {
     message: 'Sale price must be lower than the price',
@@ -56,6 +59,7 @@ const emptyForm: ProductForm = {
   status: 'DRAFT',
   metaTitle: '',
   metaDescription: '',
+  images: [],
 }
 
 function toForm(product: Product): ProductForm {
@@ -75,12 +79,15 @@ function toForm(product: Product): ProductForm {
     status: product.status,
     metaTitle: product.metaTitle ?? '',
     metaDescription: product.metaDescription ?? '',
+    images: product.images.map((image) => image.media),
   }
 }
 
 function toPayload(values: ProductForm): ProductPayload {
+  const { images, ...rest } = values
   return {
-    ...values,
+    ...rest,
+    imageIds: images.map((media) => media.id),
     description: values.description || null,
     price: Number(values.price),
     salePrice: values.salePrice === '' ? null : Number(values.salePrice),
@@ -117,6 +124,7 @@ export default function ProductFormPage() {
 
   const {
     register,
+    control,
     handleSubmit,
     reset,
     setError,
@@ -188,6 +196,20 @@ export default function ProductFormPage() {
                   <Input id="salePrice" inputMode="decimal" {...register('salePrice')} />
                 </Field>
               </div>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Images</CardTitle>
+            </CardHeader>
+            <CardContent className="flex flex-col gap-2">
+              <Controller
+                control={control}
+                name="images"
+                render={({ field }) => <ImageListField value={field.value} onChange={field.onChange} />}
+              />
+              {errors.images && <p className="text-sm text-destructive">{errors.images.message}</p>}
             </CardContent>
           </Card>
 
