@@ -5,6 +5,8 @@ import ContentListPage from '@/features/content/ContentListPage'
 import MediaLibraryPage from '@/features/media/MediaLibraryPage'
 import ProductFormPage from '@/features/products/ProductFormPage'
 import ProductsListPage from '@/features/products/ProductsListPage'
+import ProductDetailPage from '@/features/shop/ProductDetailPage'
+import ShopPage from '@/features/shop/ShopPage'
 import AdminLayout from '@/layouts/AdminLayout'
 import PublicLayout from '@/layouts/PublicLayout'
 import HomePage from '@/pages/HomePage'
@@ -18,7 +20,8 @@ export const router = createBrowserRouter([
     element: <PublicLayout />,
     children: [
       { index: true, element: <HomePage /> },
-      { path: 'shop', element: <PlaceholderPage title="Shop" /> },
+      { path: 'shop', element: <ShopPage /> },
+      { path: 'shop/:slug', element: <ProductDetailPage /> },
       { path: 'blog', element: <PlaceholderPage title="Blog" /> },
       { path: 'about', element: <PlaceholderPage title="About" /> },
       { path: '*', element: <NotFoundPage /> },

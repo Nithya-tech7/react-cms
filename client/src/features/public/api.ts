@@ -52,3 +52,20 @@ export function usePublicProducts(filters: ShopFilters) {
     placeholderData: keepPreviousData,
   })
 }
+
+export function useProductFilters() {
+  return useQuery({
+    queryKey: ['public', 'product-filters'],
+    queryFn: () =>
+      api<{ categories: PublicCategory[]; frameShapes: string[]; brands: string[] }>('/public/products/filters'),
+    staleTime: FIVE_MINUTES,
+  })
+}
+
+export function usePublicProduct(slug: string) {
+  return useQuery({
+    queryKey: ['public', 'product', slug],
+    queryFn: () => api<{ product: PublicProduct; related: PublicProduct[] }>(`/public/products/${slug}`),
+    retry: false, // a 404 won't fix itself, so don't retry it
+  })
+}

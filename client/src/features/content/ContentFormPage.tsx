@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useEffect, type ReactNode } from 'react'
-import { Controller, useForm } from 'react-hook-form'
+import { Controller, useForm, useWatch } from 'react-hook-form'
 import { Link, useNavigate, useParams } from 'react-router'
 import { z } from 'zod'
 import RichTextEditor from '@/components/RichTextEditor'
@@ -121,7 +121,6 @@ export default function ContentFormPage({ kind }: { kind: ContentKind }) {
     control,
     handleSubmit,
     reset,
-    watch,
     setError,
     formState: { errors },
   } = useForm<ContentForm>({ resolver: zodResolver(contentFormSchema), defaultValues: emptyForm })
@@ -130,7 +129,7 @@ export default function ContentFormPage({ kind }: { kind: ContentKind }) {
     if (item) reset(toForm(item))
   }, [item, reset])
 
-  const metaDescriptionLength = watch('metaDescription').length
+    const metaDescriptionLength = useWatch({ control, name: 'metaDescription' }).length
 
   const onSubmit = (values: ContentForm) => {
     save.mutate(toPayload(values, kind), {
