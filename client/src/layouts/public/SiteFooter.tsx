@@ -48,6 +48,9 @@ export default function SiteFooter() {
                 <Link to={`/${page.slug}`} className="hover:text-brand">{page.title}</Link>
               </li>
             ))}
+            <li>
+              <Link to="/contact" className="hover:text-brand">Contact us</Link>
+            </li>
           </ul>
         </div>
 
@@ -58,6 +61,7 @@ export default function SiteFooter() {
               <li key={category.slug}>
                 <Link to={`/shop?category=${category.slug}`} className="hover:text-brand">{category.name}</Link>
               </li>
+              
             ))}
           </ul>
         </div>

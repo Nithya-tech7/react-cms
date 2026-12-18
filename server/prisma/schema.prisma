@@ -88,6 +88,7 @@ model Product {
   categoryId Int?
   category   ProductCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
   images     ProductImage[]
+  enquiries  Enquiry[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -163,4 +164,21 @@ model Tag {
   name  String
   slug  String @unique
   posts Post[]
+}
+
+model Enquiry {
+  id      Int     @id @default(autoincrement())
+  name    String
+  email   String
+  phone   String?
+  message String  @db.Text
+  isRead  Boolean @default(false)
+
+  // Set when the visitor came from a product's "Enquire now" button
+  productId Int?
+  product   Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+
+  @@index([isRead, createdAt])
 }

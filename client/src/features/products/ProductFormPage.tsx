@@ -119,7 +119,7 @@ export default function ProductFormPage() {
 
   const navigate = useNavigate()
   const { data: product, isLoading } = useProduct(id)
-  const { data: categories = [] } = useCategories()
+  const { data: categories = [], isSuccess: categoriesReady } = useCategories()
   const saveProduct = useSaveProduct(id)
 
   const {
@@ -133,8 +133,8 @@ export default function ProductFormPage() {
 
   // When editing, fill the form once the product has loaded
   useEffect(() => {
-    if (product) reset(toForm(product))
-  }, [product, reset])
+    if (product && categoriesReady) reset(toForm(product))
+}, [product, categoriesReady, reset])
 
   const onSubmit = (values: ProductForm) => {
     saveProduct.mutate(toPayload(values), {

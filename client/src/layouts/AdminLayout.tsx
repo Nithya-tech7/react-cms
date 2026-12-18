@@ -10,6 +10,7 @@ const adminLinks: { to: string; label: string; roles?: Role[] }[] = [
   { to: '/admin/posts', label: 'Posts' },
   { to: '/admin/media', label: 'Media' },
   { to: '/admin/users', label: 'Users', roles: ['ADMIN'] },
+  { to: '/admin/enquiries', label: 'Enquiries', roles: ['ADMIN', 'EDITOR'] },
 ]
 
 export default function AdminLayout() {
@@ -29,7 +30,8 @@ export default function AdminLayout() {
 
   return (
     <div className="flex min-h-svh">
-      <aside className="flex w-60 flex-col bg-primary p-4 text-primary-foreground">
+      <title>Optica Admin</title>
+      <aside className="sticky top-0 flex h-svh w-60 shrink-0 flex-col bg-primary p-4 text-primary-foreground">
         <p className="mb-6 font-heading text-xl font-semibold">Optica Admin</p>
         <nav className="flex flex-col gap-1">
           {visibleLinks.map((link) => (

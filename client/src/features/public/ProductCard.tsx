@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
 import GlassesArt from '@/components/GlassesArt'
-import { thumbnailUrl } from '@/features/media/api'
+import { productImageUrl } from '@/features/media/api'
 import { formatPrice } from '@/lib/format'
 import type { PublicProduct } from './types'
 
@@ -18,7 +18,7 @@ export default function ProductCard({ product }: { product: PublicProduct }) {
         {main ? (
           <>
             <img
-              src={thumbnailUrl(main.media.url, 500)}
+              src={productImageUrl(main.media.url, 500)}
               alt={main.media.altText ?? product.name}
               loading="lazy"
               className="size-full object-contain transition duration-300 group-hover:scale-105"
@@ -26,7 +26,7 @@ export default function ProductCard({ product }: { product: PublicProduct }) {
             {/* Second image fades in on hover, like the demo */}
             {hover && (
               <img
-                src={thumbnailUrl(hover.media.url, 500)}
+                src={productImageUrl(main.media.url, 500)}
                 alt=""
                 loading="lazy"
                 className="absolute inset-0 size-full object-contain opacity-0 transition duration-300 group-hover:opacity-100"

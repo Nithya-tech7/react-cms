@@ -11,11 +11,14 @@ import AdminLayout from '@/layouts/AdminLayout'
 import PublicLayout from '@/layouts/PublicLayout'
 import HomePage from '@/pages/HomePage'
 import NotFoundPage from '@/pages/NotFoundPage'
-import PlaceholderPage from '@/pages/PlaceholderPage'
 import ProtectedRoute from '@/routes/ProtectedRoute'
 import BlogListPage from '@/features/blog/BlogListPage'
 import BlogPostPage from '@/features/blog/BlogPostPage'
 import CmsPage from '@/features/cms/CmsPage'
+import DashboardPage from '@/features/dashboard/DashboardPage'
+import UsersPage from '@/features/users/UsersPage'
+import ContactPage from '@/features/contact/ContactPage'
+import EnquiriesPage from '@/features/enquiries/EnquiriesPage'
 
 export const router = createBrowserRouter([
   {
@@ -30,6 +33,7 @@ export const router = createBrowserRouter([
       { path: 'shop/:slug', element: <ProductDetailPage /> },
       { path: 'blog', element: <BlogListPage /> },
       { path: 'blog/:slug', element: <BlogPostPage /> },
+      { path: 'contact', element: <ContactPage /> },
       // CMS pages: /about-us, /contact and so on. Fixed paths above win over this one.
       { path: ':slug', element: <CmsPage /> },
       { path: '*', element: <NotFoundPage /> },
@@ -45,7 +49,7 @@ export const router = createBrowserRouter([
       {
         element: <AdminLayout />,
         children: [
-          { index: true, element: <PlaceholderPage title="Dashboard" /> },
+          { index: true, element: <DashboardPage /> },
           { path: 'posts', element: <ContentListPage kind="posts" key="posts" /> },
           { path: 'posts/new', element: <ContentFormPage kind="posts" key="posts-new" /> },
           { path: 'posts/:id', element: <ContentFormPage kind="posts" key="posts-edit" /> },
@@ -54,6 +58,7 @@ export const router = createBrowserRouter([
             // Authors can't open these
             element: <ProtectedRoute roles={['ADMIN', 'EDITOR']} />,
             children: [
+              { path: 'enquiries', element: <EnquiriesPage /> },
               { path: 'products', element: <ProductsListPage /> },
               { path: 'products/new', element: <ProductFormPage /> },
               { path: 'products/:id', element: <ProductFormPage /> },
@@ -64,7 +69,7 @@ export const router = createBrowserRouter([
           },
           {
             element: <ProtectedRoute roles={['ADMIN']} />,
-            children: [{ path: 'users', element: <PlaceholderPage title="Users" /> }],
+            children: [{ path: 'users', element: <UsersPage /> }],
           },
         ],
       },

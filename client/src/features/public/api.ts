@@ -1,4 +1,4 @@
-import { keepPreviousData, useQuery } from '@tanstack/react-query'
+import { keepPreviousData, useMutation, useQuery } from '@tanstack/react-query'
 import { api } from '@/lib/api'
 import type { Paginated } from '@/lib/types'
 import type { PageLink, PostCard, PublicCategory, PublicPage, PublicPost, PublicProduct } from './types'
@@ -91,5 +91,21 @@ export function usePublicPage(slug: string) {
     queryKey: ['public', 'page', slug],
     queryFn: () => api<PublicPage>(`/public/pages/${slug}`),
     retry: false,
+  })
+}
+
+export type EnquiryInput = {
+  name: string
+  email: string
+  phone: string
+  message: string
+  productSlug?: string
+  website: string // hidden spam trap, always empty for real people
+}
+
+export function useSendEnquiry() {
+  return useMutation({
+    mutationFn: (input: EnquiryInput) =>
+      api<{ message: string }>('/public/enquiries', { method: 'POST', body: input }),
   })
 }

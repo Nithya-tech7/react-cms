@@ -1,5 +1,5 @@
 import { Mail, Phone } from 'lucide-react'
-import { useParams } from 'react-router'
+import { Link, useParams } from 'react-router'
 import PageBanner from '@/components/PageBanner'
 import SectionTitle from '@/components/SectionTitle'
 import { usePublicProduct } from '@/features/public/api'
@@ -21,10 +21,6 @@ export default function ProductDetailPage() {
   const { product, related } = data
   const discount = product.salePrice && Math.round((1 - Number(product.salePrice) / Number(product.price)) * 100)
 
-  // Opens the visitor's email app with the subject and message filled in
-  const enquiryLink = `mailto:${site.email}?subject=${encodeURIComponent(`Enquiry: ${product.name}`)}&body=${encodeURIComponent(
-    `Hi ${site.name},\n\nI'd like to know more about ${product.name}${product.sku ? ` (SKU ${product.sku})` : ''}.\n\nThanks`,
-  )}`
 
   const details = [
     ['Category', product.category?.name],
@@ -38,7 +34,9 @@ export default function ProductDetailPage() {
   return (
     <>
       <title>{`${product.metaTitle || product.name} | Optica`}</title>
-      {product.metaDescription && <meta name="description" content={product.metaDescription} />}
+      {(product.metaDescription || product.description) && (
+  <meta name="description" content={product.metaDescription || product.description || ''} />
+)}
       {product.canonicalUrl && <link rel="canonical" href={product.canonicalUrl} />}
 
       <PageBanner
@@ -70,9 +68,12 @@ export default function ProductDetailPage() {
           )}
 
           <div className="flex flex-wrap gap-3">
-            <a href={enquiryLink} className="flex items-center gap-2 bg-brand px-8 py-3 font-medium text-white hover:bg-brand/90">
+            <Link
+              to={`/contact?product=${product.slug}`}
+              className="flex items-center gap-2 bg-brand px-8 py-3 font-medium text-white hover:bg-brand/90"
+            >
               <Mail className="size-4" /> Enquire now
-            </a>
+            </Link>
             <a
               href={`tel:${site.phone.replace(/\s/g, '')}`}
               className="flex items-center gap-2 border-2 border-ink px-6 py-3 font-medium text-ink hover:bg-ink hover:text-white"

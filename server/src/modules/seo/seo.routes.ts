@@ -25,6 +25,7 @@ seoRouter.get('/sitemap.xml', async (_req, res) => {
     { path: '/' },
     { path: '/shop' },
     { path: '/blog' },
+    { path: '/contact' },
     ...pages.map((page) => ({ path: `/${page.slug}`, updatedAt: page.updatedAt })),
     ...posts.map((post) => ({ path: `/blog/${post.slug}`, updatedAt: post.updatedAt })),
     ...products.map((product) => ({ path: `/shop/${product.slug}`, updatedAt: product.updatedAt })),

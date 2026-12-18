@@ -38,6 +38,7 @@ export default function SiteHeader() {
       ],
     },
     { label: 'Blog', to: '/blog' },
+    { label: 'Contact', to: '/contact' },
   ]
 
   const handleSearch = (event: FormEvent) => {

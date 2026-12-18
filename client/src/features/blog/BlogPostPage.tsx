@@ -21,7 +21,7 @@ export default function BlogPostPage() {
     <>
       <Seo
         title={post.metaTitle || post.title}
-        description={post.metaDescription || post.excerpt}
+        description={post.metaDescription || post.excerpt || post.content.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 155)}
         image={post.ogImageUrl || post.coverImage?.url}
         canonical={post.canonicalUrl}
         type="article"

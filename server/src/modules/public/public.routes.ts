@@ -1,4 +1,8 @@
 import { Router } from 'express'
+import { rateLimit } from 'express-rate-limit'
+import { validate } from '../../middleware/validate.js'
+import { enquiryInputSchema } from '../enquiries/enquiries.schema.js'
+import { createEnquiry } from '../enquiries/enquiries.service.js'
 import { publicPostQuerySchema, publicProductQuerySchema } from './public.schema.js'
 import {
   getHomeData,
@@ -49,4 +53,18 @@ publicRouter.get('/pages', async (_req, res) => {
 
 publicRouter.get('/pages/:slug', async (req, res) => {
   res.json(await getPublicPage(req.params.slug))
+})
+
+// The contact form. No login needed, so the input is checked carefully.
+// At most 5 enquiries per visitor (IP address) every 15 minutes, to stop spam floods
+const enquiryLimit = rateLimit({
+  windowMs: 15 * 60_000,
+  limit: 5,
+  skipFailedRequests: true, // typos that fail validation don't count
+  message: { error: 'Too many messages. Please try again in a few minutes.' },
+})
+
+publicRouter.post('/enquiries', enquiryLimit, validate(enquiryInputSchema), async (req, res) => {
+  await createEnquiry(req.body)
+  res.status(201).json({ message: "Thanks! We'll get back to you soon." })
 })

@@ -48,3 +48,8 @@ export function useDeleteMedia() {
 export function thumbnailUrl(url: string, width = 300): string {
   return url.includes('/upload/') ? url.replace('/upload/', `/upload/c_fill,w_${width},h_${width},q_auto,f_auto/`) : url
 }
+
+// Fits the whole image inside a square and fills the gaps with white, so nothing is cut off
+export function productImageUrl(url: string, width = 600): string {
+  return url.includes('/upload/') ? url.replace('/upload/', `/upload/c_pad,b_white,w_${width},h_${width},q_auto,f_auto/`) : url
+}

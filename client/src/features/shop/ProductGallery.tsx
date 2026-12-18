@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import GlassesArt from '@/components/GlassesArt'
-import { thumbnailUrl } from '@/features/media/api'
+import { productImageUrl } from '@/features/media/api'
 import type { PublicProduct } from '@/features/public/types'
 import { cn } from '@/lib/utils'
 
@@ -15,7 +15,7 @@ export default function ProductGallery({ product }: { product: PublicProduct }) 
       <div className="flex aspect-square items-center justify-center border bg-white p-8">
         {current ? (
           <img
-            src={thumbnailUrl(current.media.url, 900)}
+            src={productImageUrl(current.media.url, 900)}
             alt={current.media.altText ?? product.name}
             className="size-full object-contain"
           />
@@ -33,7 +33,7 @@ export default function ProductGallery({ product }: { product: PublicProduct }) 
               aria-label={`Show image ${index + 1}`}
               className={cn('aspect-square border bg-white p-2', index === selected ? 'border-brand' : 'hover:border-ink/40')}
             >
-              <img src={thumbnailUrl(image.media.url, 200)} alt="" className="size-full object-contain" />
+              <img src={productImageUrl(image.media.url, 200)} alt="" className="size-full object-contain" />
             </button>
           ))}
         </div>

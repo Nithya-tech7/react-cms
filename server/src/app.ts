@@ -8,12 +8,15 @@ import { prisma } from './config/prisma.js'
 import { errorHandler, notFound } from './middleware/errorHandler.js'
 import { authRouter } from './modules/auth/auth.routes.js'
 import { categoriesRouter } from './modules/categories/categories.routes.js'
+import { dashboardRouter } from './modules/dashboard/dashboard.routes.js'
 import { mediaRouter } from './modules/media/media.routes.js'
 import { pagesRouter } from './modules/pages/pages.routes.js'
 import { postsRouter } from './modules/posts/posts.routes.js'
 import { productsRouter } from './modules/products/products.routes.js'
 import { publicRouter } from './modules/public/public.routes.js'
 import { seoRouter } from './modules/seo/seo.routes.js'
+import { usersRouter } from './modules/users/users.routes.js'
+import { enquiriesRouter } from './modules/enquiries/enquiries.routes.js'
 
 export const app = express()
 
@@ -35,6 +38,9 @@ app.use('/api/posts', postsRouter)
 app.use('/api/products', productsRouter)
 app.use('/api/categories', categoriesRouter)
 app.use('/api/media', mediaRouter)
+app.use('/api/users', usersRouter)
+app.use('/api/dashboard', dashboardRouter)
+app.use('/api/enquiries', enquiriesRouter)
 app.use(seoRouter) // /sitemap.xml and /robots.txt
 
 app.use(notFound)
