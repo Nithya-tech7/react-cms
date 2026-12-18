@@ -40,3 +40,24 @@ export type PostCard = {
 }
 
 export type PageLink = { title: string; slug: string }
+
+type SeoData = {
+  metaTitle: string | null
+  metaDescription: string | null
+  ogImageUrl: string | null
+  canonicalUrl: string | null
+}
+
+export type PublicPost = PostCard &
+  SeoData & {
+    content: string
+    updatedAt: string
+  }
+
+export type PublicPage = SeoData & {
+  id: number
+  title: string
+  slug: string
+  content: string
+  updatedAt: string
+}

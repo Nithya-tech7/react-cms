@@ -13,6 +13,9 @@ import HomePage from '@/pages/HomePage'
 import NotFoundPage from '@/pages/NotFoundPage'
 import PlaceholderPage from '@/pages/PlaceholderPage'
 import ProtectedRoute from '@/routes/ProtectedRoute'
+import BlogListPage from '@/features/blog/BlogListPage'
+import BlogPostPage from '@/features/blog/BlogPostPage'
+import CmsPage from '@/features/cms/CmsPage'
 
 export const router = createBrowserRouter([
   {
@@ -22,8 +25,14 @@ export const router = createBrowserRouter([
       { index: true, element: <HomePage /> },
       { path: 'shop', element: <ShopPage /> },
       { path: 'shop/:slug', element: <ProductDetailPage /> },
-      { path: 'blog', element: <PlaceholderPage title="Blog" /> },
-      { path: 'about', element: <PlaceholderPage title="About" /> },
+       { index: true, element: <HomePage /> },
+      { path: 'shop', element: <ShopPage /> },
+      { path: 'shop/:slug', element: <ProductDetailPage /> },
+      { path: 'blog', element: <BlogListPage /> },
+      { path: 'blog/:slug', element: <BlogPostPage /> },
+      // CMS pages: /about-us, /contact and so on. Fixed paths above win over this one.
+      { path: ':slug', element: <CmsPage /> },
+      { path: '*', element: <NotFoundPage /> },
       { path: '*', element: <NotFoundPage /> },
     ],
   },

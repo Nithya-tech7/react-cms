@@ -13,6 +13,7 @@ import { pagesRouter } from './modules/pages/pages.routes.js'
 import { postsRouter } from './modules/posts/posts.routes.js'
 import { productsRouter } from './modules/products/products.routes.js'
 import { publicRouter } from './modules/public/public.routes.js'
+import { seoRouter } from './modules/seo/seo.routes.js'
 
 export const app = express()
 
@@ -34,6 +35,7 @@ app.use('/api/posts', postsRouter)
 app.use('/api/products', productsRouter)
 app.use('/api/categories', categoriesRouter)
 app.use('/api/media', mediaRouter)
+app.use(seoRouter) // /sitemap.xml and /robots.txt
 
 app.use(notFound)
 app.use(errorHandler)
