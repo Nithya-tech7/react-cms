@@ -12,6 +12,9 @@ const adapter = new PrismaMariaDb({
   database: dbUrl.pathname.slice(1),
   connectionLimit: 5,
   allowPublicKeyRetrieval: true,
+  // Cloud databases (TiDB Cloud) need an encrypted connection. Their URL ends with
+  // ?sslaccept=strict, which Prisma's migrate command understands too.
+  ssl: dbUrl.searchParams.has('sslaccept') ? { rejectUnauthorized: true } : undefined,
 })
 
 export const prisma = new PrismaClient({ adapter })

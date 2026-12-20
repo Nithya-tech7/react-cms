@@ -9,7 +9,7 @@ const isProduction = env.NODE_ENV === 'production'
 const cookieOptions: CookieOptions = {
   httpOnly: true, // JavaScript in the browser can't read it (protects against XSS)
   secure: isProduction, // HTTPS only in production
-  sameSite: isProduction ? 'none' : 'lax', // 'none' lets Vercel and Render (different domains) share it
+  sameSite: 'lax', // 'none' lets Vercel and Render (different domains) share it
   maxAge: env.JWT_EXPIRES_IN_DAYS * 24 * 60 * 60 * 1000,
   path: '/',
 }

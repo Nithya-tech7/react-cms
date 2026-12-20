@@ -2,7 +2,7 @@ import bcrypt from 'bcryptjs'
 import { prisma } from '../src/config/prisma.js'
 
 async function main() {
-  const passwordHash = await bcrypt.hash('Admin@123', 10)
+  const passwordHash = await bcrypt.hash(process.env.SEED_ADMIN_PASSWORD ?? 'Admin@123', 10)
 
   const admin = await prisma.user.upsert({
     where: { email: 'admin@optica.test' },
