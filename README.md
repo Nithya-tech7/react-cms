@@ -4,8 +4,8 @@ A full-stack content management system with a public eyeglass-store website. Edi
 
 Built with React, TypeScript, Vite, Tailwind CSS, Node.js, Express, MySQL and Prisma, and hosted for free on Vercel, Render and TiDB Cloud.
 
-**Live site:** https://YOUR-SITE.vercel.app
-**API health check:** https://YOUR-API.onrender.com/api/health
+**Live site:** https://react-cms-liart.vercel.app
+**API health check:** https://react-cms-jsi1.onrender.com/api/health
 
 > The API runs on Render's free plan, which sleeps after 15 minutes without visitors. The first page load after a quiet spell can take up to a minute.
 
@@ -234,7 +234,7 @@ Because Vercel forwards `/api` to Render, visitors only ever talk to the Vercel 
 | `NODE_ENV` | `production` |
 | `DATABASE_URL` | `mysql://<prefix>.root:<password>@<host>.tidbcloud.com:4000/react_cms?sslaccept=strict` |
 | `JWT_SECRET` | A new long random value (not your local one) |
-| `CLIENT_URL` | Your Vercel address, for example `https://YOUR-SITE.vercel.app` (no trailing slash) |
+| `CLIENT_URL` | Your Vercel address, for example `https://react-cms-liart.vercel.app` (no trailing slash) |
 | `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | From Cloudinary |
 
 Don't set `PORT`; Render provides it. Vercel needs no environment variables.
@@ -264,8 +264,8 @@ After that, each push to `main` redeploys both Render (which also runs any new m
 
 | | |
 |---|---|
-| Site | https://YOUR-SITE.vercel.app |
-| Admin login | https://YOUR-SITE.vercel.app/login |
+| Site | https://react-cms-liart.vercel.app |
+| Admin login | https://react-cms-liart.vercel.app/login |
 | Email | `admin@optica.test` |
 | Password | Available on request |
 
